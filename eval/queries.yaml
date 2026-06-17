@@ -1,0 +1,61 @@
+# Curated FTS5 recall eval set.
+# Each query has an `expects` list — substrings/exact titles we expect to appear
+# in the top-N results. Eval reports per-query recall and overall %.
+#
+# Mirrors ai-trajectory-kb/eval/queries.yaml pattern. Update as the corpus grows.
+
+queries:
+  - q: "Mars exploration health"
+    kind: contract
+    expects:
+      - "Mars Campaign Office"
+      - "Health"
+
+  - q: "lunar south pole water ice"
+    kind: mission
+    expects:
+      - "VIPER"
+
+  - q: "fission surface power"
+    kind: contract
+    expects:
+      - "Fission Surface Power"
+
+  - q: "Artemis"
+    kind: mission
+    expects:
+      - "Artemis I"
+      - "Artemis II"
+      - "Artemis IV"
+
+  - q: "SpaceX"
+    kind: org
+    expects:
+      - "SpaceX"
+
+  - q: "permanently shadowed"
+    kind: paper
+    expects:
+      - "shadow"
+
+  - q: "ReachBot OR climbing OR tendon"
+    kind: capability
+    expects:
+      - "tendon-driven climbing"
+
+  - q: "Intuitive Machines"
+    kind: org
+    expects:
+      - "Intuitive Machines"
+
+  - q: "Chang'e"
+    kind: mission
+    expects:
+      - "Chang'e-7"
+      - "Chang'e-8"
+
+  - q: "satellite servicing OR in-orbit servicing"
+    kind: capability
+    expects:
+      - "in-orbit servicing"
+      - "satellite servicing"

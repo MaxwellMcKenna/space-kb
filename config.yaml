@@ -1,0 +1,125 @@
+# space-kb scope & sources
+# Mirrors ai-trajectory-kb's pattern: tight scope, public sources, entity-resolution as the moat.
+
+scope:
+  # Modern space economy. Earlier eras (Apollo, Shuttle, Soyuz) included as canonical historical reference
+  # but the analytical focus is post-2015 (commercial space + Artemis era).
+  date_from: "2015-01-01"
+  date_to: null    # null = today
+  domains:
+    - civil_space         # NASA, ESA, JAXA, ISRO, CNSA
+    - defense_space       # USSF, AFRL, DARPA, ARL
+    - commercial_space    # SpaceX, primes, startups
+    - lunar               # Artemis, CLPS, ILRS
+    - cislunar            # SDA, satellite servicing
+    - leo_constellations  # Starlink, Kuiper, OneWeb, etc.
+    - deep_space          # Mars, asteroids, outer planets
+    - regulation          # FCC, ITU, FAA, OSC, treaty
+
+# Data sources — public, low-friction first. Each handled by sources/<name>.py.
+sources:
+  nasa_techport:
+    enabled: true
+    url: "https://techport.nasa.gov/api/projects"
+    description: "NASA technology development projects. Free JSON API, no auth required."
+    license: "US Government public domain"
+
+  sbir_gov:
+    enabled: true
+    url: "https://api.www.sbir.gov/public/api/awards"
+    description: "All SBIR/STTR awards across all federal agencies (NASA, DoD, DARPA, etc.). Free JSON API."
+    license: "US Government public domain"
+
+  fcc_ibfs:
+    enabled: true
+    url: "https://fcc.report/IBFS/"
+    description: "FCC International Bureau Filing System — satellite licenses, earth stations."
+    license: "US Government public domain"
+    notes: "Bulk data via fcc.report or scrape from IBFS directly."
+
+  nasa_nssdc:
+    enabled: false
+    url: "https://nssdc.gsfc.nasa.gov/"
+    description: "Spacecraft catalog. Will scrape responsibly per robots.txt."
+
+  arxiv_space:
+    enabled: false
+    description: "ArXiv astro-ph, physics.space-ph, eess.SY (space-relevant systems & control). Reuse ai-trajectory-kb arxiv fetcher."
+    note: "Subset of ai-trajectory-kb arxiv corpus, plus astro-ph extension."
+
+  wikidata_space:
+    enabled: false
+    description: "Wikidata entities for canonical missions, spacecraft, organizations. Used for entity resolution anchors."
+
+  gunters_space_page:
+    enabled: false
+    description: "https://space.skyrocket.de — canonical satellite catalog. Scrape with care; respect robots."
+
+  space_track:
+    enabled: false
+    description: "https://www.space-track.org — orbital element data. Requires (free) account."
+
+  sam_gov:
+    enabled: false
+    description: "Federal procurement awards beyond SBIR. Larger contracts (CLPS, primes)."
+
+# Entity-resolution policy — the moat.
+# Same lesson as ai-trajectory-kb: you cannot just scrape, you must curate.
+entity_resolution:
+  # Canonical IDs from multiple sources are merged via the orgs/missions/spacecraft tables.
+  # Provenance preserved per-fact in the `provenance` table.
+  prefer_sources:
+    - wikidata    # when present, use Wikidata QID as canonical entity ID
+    - nasa_techport
+    - nssdc
+  fuzzy_match_threshold: 0.92
+  manual_aliases_file: "structure/aliases.yaml"
+
+# FTS5 search config.
+fts:
+  tokenizer: "porter unicode61"
+  boost:
+    is_canonical: 3.0
+    has_provenance: 1.5
+    recency_decay_years: 5
+
+# Capability taxonomy — what the analytical queries operate over.
+# Seeded list; extended as the corpus grows.
+capability_seed_tags:
+  - "PSR perception"
+  - "cryo gripper"
+  - "regolith excavation"
+  - "in-orbit servicing"
+  - "satellite servicing"
+  - "space domain awareness"
+  - "rendezvous and proximity operations"
+  - "ISRU electrolysis"
+  - "in-space manufacturing"
+  - "optical inter-satellite link"
+  - "deep-space optical comms"
+  - "propellant depot"
+  - "asteroid prospecting"
+  - "lunar lander"
+  - "lunar rover"
+  - "free-flyer"
+  - "fission surface power"
+  - "RTG"
+  - "TRISO fuel"
+  - "hopper"
+  - "tendon-driven climbing"
+  - "gecko adhesive"
+  - "tethered rover"
+  - "VLA model space-adapted"
+
+# Trajectory-relevant company allowlist seed.
+# Expand via merging Crunchbase / PitchBook / SpaceX-adjacent open lists.
+company_seed:
+  primes: ["Lockheed Martin", "Northrop Grumman", "Boeing", "RTX", "L3Harris", "BAE Systems"]
+  launch: ["SpaceX", "Blue Origin", "Rocket Lab", "ULA", "Firefly Aerospace", "Stoke Space", "Relativity Space", "ABL", "Astra"]
+  lunar: ["Intuitive Machines", "Astrobotic", "Firefly", "ispace", "Astrolab", "Lunar Outpost", "ICON", "Astroport"]
+  defense_autonomy: ["Anduril", "True Anomaly", "K2 Space", "Apex", "Slingshot Aerospace", "Privateer", "Turion Space"]
+  satcom: ["Starlink (SpaceX)", "Project Kuiper (Amazon)", "OneWeb", "Iridium", "Globalstar", "Viasat", "SES", "Intelsat"]
+  servicing: ["Northrop SpaceLogistics", "Astroscale", "Orbit Fab", "ClearSpace"]
+  isru: ["Lunar Outpost", "TransAstra", "Interlune", "AstroForge", "Karman+"]
+  agencies: ["NASA", "ESA", "JAXA", "ISRO", "CNSA", "Roscosmos", "DLR", "CSA", "ASI", "CNES"]
+  defense: ["USSF", "AFRL", "DARPA", "ARL", "DIU", "MDA"]

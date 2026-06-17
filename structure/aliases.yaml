@@ -1,0 +1,99 @@
+# Manual entity-resolution aliases.
+# These are the "won't fuzzy match correctly" overrides — names that are radically
+# different from the canonical form, or that USAspending's all-caps SAM-registered
+# names use vs. the brand the company actually goes by.
+#
+# Loaded by ingest/aliases.py (not yet implemented in v0).
+# Format:
+#   <canonical_name>:
+#     - alias 1
+#     - alias 2
+#
+# Lessons from ai-trajectory-kb: do this work BEFORE running fuzzy match,
+# not as a fallback. Saves entire categories of false-positive merges.
+
+orgs:
+  SpaceX:
+    - "Space Exploration Technologies"
+    - "Space Exploration Technologies Corp"
+    - "SPACE EXPLORATION TECHNOLOGIES CORP"
+    - "Space Exploration Technologies, Inc."
+  NASA:
+    - "National Aeronautics and Space Administration"
+    - "NAT'L AERONAUTICS AND SPACE ADMINISTRATION"
+  USSF:
+    - "United States Space Force"
+    - "U.S. Space Force"
+    - "Space Force"
+  AFRL:
+    - "Air Force Research Laboratory"
+    - "U.S. Air Force Research Laboratory"
+  DARPA:
+    - "Defense Advanced Research Projects Agency"
+  CNSA:
+    - "China National Space Administration"
+    - "China Manned Space Agency"
+  Roscosmos:
+    - "Roscosmos State Corporation"
+    - "Russian Federal Space Agency"
+  Astrobotic Technology:
+    - "Astrobotic"
+    - "ASTROBOTIC TECHNOLOGY INC"
+  Intuitive Machines:
+    - "INTUITIVE MACHINES LLC"
+    - "Intuitive Machines, LLC"
+  Firefly Aerospace:
+    - "Firefly"
+    - "FIREFLY AEROSPACE INC"
+  Northrop Grumman:
+    - "Northrop Grumman Corporation"
+    - "NORTHROP GRUMMAN SYSTEMS CORPORATION"
+    - "Northrop Grumman SpaceLogistics"
+  Lockheed Martin:
+    - "Lockheed Martin Corporation"
+    - "LOCKHEED MARTIN CORPORATION"
+  Boeing:
+    - "The Boeing Company"
+    - "BOEING COMPANY, THE"
+  RTX:
+    - "Raytheon Technologies"
+    - "Raytheon"
+    - "RAYTHEON CO"
+    - "RTX Corporation"
+  Anduril:
+    - "Anduril Industries"
+    - "ANDURIL INDUSTRIES INC"
+  Rocket Lab:
+    - "Rocket Lab USA"
+    - "ROCKET LAB USA INC"
+  Blue Origin:
+    - "BLUE ORIGIN, LLC"
+    - "Blue Origin LLC"
+
+missions:
+  Artemis I:
+    - "Exploration Mission 1"
+    - "EM-1"
+  Artemis II:
+    - "Exploration Mission 2"
+    - "EM-2"
+  Lunar Gateway:
+    - "Gateway"
+    - "Lunar Orbital Platform-Gateway"
+    - "LOP-G"
+  VIPER:
+    - "Volatiles Investigating Polar Exploration Rover"
+  Mars Sample Return:
+    - "MSR"
+  ILRS:
+    - "International Lunar Research Station"
+  Project Kuiper:
+    - "Kuiper"
+    - "Amazon Kuiper"
+
+spacecraft:
+  ISS:
+    - "International Space Station"
+  Tiangong:
+    - "Chinese Space Station"
+    - "天宫"
